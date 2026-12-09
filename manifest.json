@@ -1,10 +1,10 @@
 {
 	"id": "focused-writing",
 	"name": "Focused Writing",
-	"version": "1.0.0",
-	"minAppVersion": "1.0.0",
-	"description": "A distraction-free writing mode with an iA Writer-like experience: hides UI elements, centers the current line, highlights the active sentence, and scales text for focused writing.",
+	"version": "2.0.0",
+	"minAppVersion": "1.5.0",
+	"description": "Write without distractions on desktop and mobile with iA Writer-inspired sentence/paragraph focus, typewriter scrolling, typography presets, and clutter-free chrome.",
 	"author": "Jason",
-	"authorUrl": "",
-	"isDesktopOnly": true
+	"authorUrl": "https://github.com/cs-jason",
+	"isDesktopOnly": false
 }

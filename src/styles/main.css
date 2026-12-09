@@ -1,0 +1,523 @@
+/* -----------------------------------------------------------------------------
+ * Focused Writing for Obsidian (Desktop & Mobile)
+ * A distraction-free writing mode inspired by iA Writer.
+ *
+ * UI hiding adapted from Zen (https://github.com/Maxymillion/zen)
+ * Typewriter scrolling adapted from Obsidian Typewriter Mode (Davis Riedel)
+ * ----------------------------------------------------------------------------- */
+
+/* =============================================================================
+   DESKTOP UI CHROME HIDING
+   ============================================================================= */
+
+body:not(.is-mobile).focused-writing--hide-ribbon .workspace-ribbon.mod-left {
+	display: none;
+}
+
+body:not(.is-mobile).focused-writing--hide-ribbon .workspace-ribbon.mod-right {
+	visibility: hidden;
+	position: absolute;
+}
+
+body:not(.is-mobile).focused-writing--hide-ribbon .workspace-split.mod-right-split {
+	margin-right: 0;
+}
+
+body:not(.is-mobile).focused-writing--hide-ribbon .workspace-split.mod-left-split {
+	margin-left: 0;
+}
+
+/* macOS frameless window traffic-light spacing */
+body:not(.is-mobile).focused-writing--hide-ribbon.mod-macos.is-hidden-frameless:not(.is-fullscreen):not(.is-popout-window) .workspace-tabs.mod-top-left-space .workspace-tab-header-container {
+	padding-left: var(--frame-left-space);
+}
+
+/* Hide Tabs (hard hide when reveal-header-on-hover is off) */
+body:not(.is-mobile).focused-writing--hide-tabs:not(.focused-writing--reveal-header-on-hover) .workspace-split.mod-vertical.mod-root .workspace-tab-header-container {
+	background: transparent;
+	border-color: transparent;
+	box-shadow: none;
+}
+
+body:not(.is-mobile).focused-writing--hide-tabs:not(.focused-writing--reveal-header-on-hover) .workspace-split.mod-vertical.mod-root .workspace-tab-header-container > div {
+	visibility: hidden;
+}
+
+/* Hide Status Bar */
+body:not(.is-mobile).focused-writing--hide-status-bar .status-bar {
+	display: none;
+}
+
+/* Hide File Header (hard hide when reveal-header-on-hover is off) */
+body:not(.is-mobile).focused-writing--hide-file-header:not(.focused-writing--reveal-header-on-hover) .workspace-split.mod-vertical.mod-root .view-header {
+	display: none;
+}
+
+/* Hover-to-reveal Tabs and File Header on Desktop */
+body:not(.is-mobile).focused-writing--reveal-header-on-hover.focused-writing--hide-tabs .workspace-split.mod-vertical.mod-root .workspace-tab-header-container {
+	background: transparent;
+	border-color: transparent;
+	box-shadow: none;
+	opacity: 0;
+	transition: opacity 180ms ease, background-color 180ms ease;
+}
+
+body:not(.is-mobile).focused-writing--reveal-header-on-hover.focused-writing--hide-tabs .workspace-split.mod-vertical.mod-root .workspace-tab-header-container:hover,
+body:not(.is-mobile).focused-writing--reveal-header-on-hover.focused-writing--hide-tabs .workspace-split.mod-vertical.mod-root .workspace-tab-header-container:focus-within {
+	opacity: 1;
+	background: var(--tab-container-background, transparent);
+}
+
+body:not(.is-mobile).focused-writing--reveal-header-on-hover.focused-writing--hide-file-header .workspace-split.mod-vertical.mod-root .view-header {
+	opacity: 0;
+	transition: opacity 180ms ease;
+}
+
+body:not(.is-mobile).focused-writing--reveal-header-on-hover.focused-writing--hide-file-header .workspace-split.mod-vertical.mod-root .view-header:hover,
+body:not(.is-mobile).focused-writing--reveal-header-on-hover.focused-writing--hide-file-header .workspace-split.mod-vertical.mod-root .view-header:focus-within {
+	opacity: 1;
+}
+
+/* Hide Side Docks */
+body:not(.is-mobile).focused-writing--hide-side-dock-left .is-left-sidedock-open .workspace-split.mod-horizontal.mod-left-split {
+	width: 0 !important;
+}
+
+body:not(.is-mobile).focused-writing--hide-side-dock-left .sidebar-toggle-button.mod-left {
+	display: none;
+}
+
+body:not(.is-mobile).focused-writing--hide-side-dock-right .is-right-sidedock-open .workspace-split.mod-horizontal.mod-right-split {
+	width: 0 !important;
+}
+
+body:not(.is-mobile).focused-writing--hide-side-dock-right .sidebar-toggle-button.mod-right {
+	display: none;
+}
+
+/* =============================================================================
+   MOBILE UI CHROME HIDING & SAFE AREAS
+   ============================================================================= */
+
+body.is-mobile.focused-writing--mobile-hide-view-header .workspace-leaf-content[data-type="markdown"] .view-header {
+	display: none !important;
+}
+
+body.is-mobile.focused-writing--mobile-hide-view-header .workspace-leaf-content[data-type="markdown"] .view-content {
+	padding-top: env(safe-area-inset-top, 0px);
+}
+
+body.is-mobile.focused-writing--mobile-hide-navbar .mobile-navbar {
+	display: none !important;
+}
+
+body.is-mobile.focused-writing--mobile-hide-navbar .workspace-leaf-content[data-type="markdown"] .view-content {
+	padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body.is-mobile.focused-writing--mobile-hide-toolbar .mobile-toolbar {
+	display: none !important;
+}
+
+/* =============================================================================
+   SHARED CHROME & OBSIDIAN CLUTTER HIDING
+   ============================================================================= */
+
+body.focused-writing-enabled.focused-writing--hide-title .inline-title {
+	display: none;
+}
+
+body.focused-writing-enabled.focused-writing--hide-properties .markdown-source-view .metadata-container {
+	display: none;
+}
+
+body.focused-writing-enabled.focused-writing--hide-gutters .markdown-source-view .cm-gutters {
+	display: none !important;
+}
+
+body.focused-writing-enabled.focused-writing--hide-backlinks .markdown-source-view .embedded-backlinks {
+	display: none;
+}
+
+body.focused-writing-enabled.focused-writing--hide-scrollbars .markdown-source-view .cm-scroller {
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+}
+
+body.focused-writing-enabled.focused-writing--hide-scrollbars .markdown-source-view .cm-scroller::-webkit-scrollbar {
+	display: none;
+}
+
+/* =============================================================================
+   TYPOGRAPHY & LAYOUT (STRICTLY GATED BY CLASSES)
+   ============================================================================= */
+
+body.focused-writing-enabled.focused-writing--text-scaling .markdown-source-view .cm-editor .cm-content {
+	font-size: var(--focused-writing-font-size, 22px);
+	font-family: var(--focused-writing-font-family, 'iA Writer Mono', ui-monospace, Menlo, monospace);
+	line-height: var(--focused-writing-line-height, 1.7);
+}
+
+body.focused-writing-enabled.focused-writing--text-scaling .markdown-source-view .cm-editor .cm-line {
+	line-height: var(--focused-writing-line-height, 1.7);
+	padding-bottom: var(--focused-writing-paragraph-spacing, 0.5em);
+}
+
+body.focused-writing-enabled.focused-writing--text-scaling.focused-writing--uniform-text .markdown-source-view .cm-editor .cm-content .HyperMD-header,
+body.focused-writing-enabled.focused-writing--text-scaling.focused-writing--uniform-text .markdown-source-view .cm-editor .cm-content .HyperMD-header-1,
+body.focused-writing-enabled.focused-writing--text-scaling.focused-writing--uniform-text .markdown-source-view .cm-editor .cm-content .HyperMD-header-2,
+body.focused-writing-enabled.focused-writing--text-scaling.focused-writing--uniform-text .markdown-source-view .cm-editor .cm-content .HyperMD-header-3,
+body.focused-writing-enabled.focused-writing--text-scaling.focused-writing--uniform-text .markdown-source-view .cm-editor .cm-content .HyperMD-header-4,
+body.focused-writing-enabled.focused-writing--text-scaling.focused-writing--uniform-text .markdown-source-view .cm-editor .cm-content .HyperMD-header-5,
+body.focused-writing-enabled.focused-writing--text-scaling.focused-writing--uniform-text .markdown-source-view .cm-editor .cm-content .HyperMD-header-6,
+body.focused-writing-enabled.focused-writing--text-scaling.focused-writing--uniform-text .markdown-source-view .cm-editor .cm-content .cm-header,
+body.focused-writing-enabled.focused-writing--text-scaling.focused-writing--uniform-text .markdown-source-view .cm-editor .cm-content .cm-header-1,
+body.focused-writing-enabled.focused-writing--text-scaling.focused-writing--uniform-text .markdown-source-view .cm-editor .cm-content .cm-header-2,
+body.focused-writing-enabled.focused-writing--text-scaling.focused-writing--uniform-text .markdown-source-view .cm-editor .cm-content .cm-header-3,
+body.focused-writing-enabled.focused-writing--text-scaling.focused-writing--uniform-text .markdown-source-view .cm-editor .cm-content .cm-header-4,
+body.focused-writing-enabled.focused-writing--text-scaling.focused-writing--uniform-text .markdown-source-view .cm-editor .cm-content .cm-header-5,
+body.focused-writing-enabled.focused-writing--text-scaling.focused-writing--uniform-text .markdown-source-view .cm-editor .cm-content .cm-header-6 {
+	font-size: var(--focused-writing-font-size, 22px) !important;
+	font-weight: 700;
+}
+
+body.focused-writing-enabled.focused-writing--text-scaling.focused-writing--uniform-text .markdown-source-view .inline-title {
+	font-size: var(--focused-writing-font-size, 22px) !important;
+	font-weight: 700;
+	font-family: var(--focused-writing-font-family, 'iA Writer Mono', ui-monospace, Menlo, monospace);
+}
+
+/* Horizontal margins */
+body.focused-writing-enabled .markdown-source-view .cm-editor .cm-sizer {
+	box-sizing: border-box;
+	padding-left: var(--focused-writing-padding-x, 24px);
+	padding-right: var(--focused-writing-padding-x, 24px);
+}
+
+/* Max characters per line (responsive on phones, centered on desktop/tablets) */
+body.focused-writing-enabled.focused-writing--max-chars {
+	--file-line-width: min(var(--focused-writing-max-chars, 72ch), 100%) !important;
+}
+
+body.focused-writing-enabled.focused-writing--max-chars .markdown-source-view .cm-editor .cm-sizer,
+body.focused-writing-enabled.focused-writing--max-chars.is-readable-line-width .markdown-source-view .cm-editor .cm-sizer,
+body.focused-writing-enabled.focused-writing--max-chars .is-readable-line-width .markdown-source-view .cm-editor .cm-sizer {
+	max-width: min(calc(var(--focused-writing-max-chars, 72ch) + (var(--focused-writing-padding-x, 24px) * 2)), 100%) !important;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+body.focused-writing-enabled.focused-writing--max-chars .markdown-source-view .cm-editor .cm-content,
+body.focused-writing-enabled.focused-writing--max-chars.is-readable-line-width .markdown-source-view .cm-editor .cm-content,
+body.focused-writing-enabled.focused-writing--max-chars .is-readable-line-width .markdown-source-view .cm-editor .cm-content {
+	max-width: min(var(--focused-writing-max-chars, 72ch), 100%) !important;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+body.focused-writing-enabled.focused-writing--max-chars .markdown-source-view .cm-editor .cm-line {
+	max-width: min(var(--focused-writing-max-chars, 72ch), 100%) !important;
+}
+
+body.focused-writing-enabled.focused-writing--max-chars .markdown-source-view .inline-title {
+	max-width: min(var(--focused-writing-max-chars, 72ch), 100%) !important;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+/* =============================================================================
+   TYPEWRITER SCROLL PADDING (NON-DESTRUCTIVE CSS VARIABLE)
+   ============================================================================= */
+
+body.focused-writing-enabled.focused-writing--typewriter .markdown-source-view .cm-editor .cm-sizer {
+	padding-bottom: var(--focused-writing-bottom-padding, 0px) !important;
+}
+
+/* =============================================================================
+   iA WRITER AESTHETICS (CARET, MUTED SYNTAX, HANGING HEADINGS)
+   ============================================================================= */
+
+body.focused-writing-enabled.focused-writing--accent-caret .markdown-source-view .cm-editor .cm-content,
+body.focused-writing-enabled.focused-writing--accent-caret .markdown-source-view .cm-editor .cm-line {
+	caret-color: var(--focused-writing-caret-color, #00b3ff) !important;
+}
+
+body.focused-writing-enabled.focused-writing--accent-caret .markdown-source-view .cm-editor .cm-cursor.cm-cursor-primary {
+	border-left-color: var(--focused-writing-caret-color, #00b3ff) !important;
+	border-left-width: 2px !important;
+}
+
+body.focused-writing-enabled.focused-writing--mute-syntax .markdown-source-view .cm-editor .cm-formatting,
+body.focused-writing-enabled.focused-writing--mute-syntax .markdown-source-view .cm-editor .cm-formatting-header,
+body.focused-writing-enabled.focused-writing--mute-syntax .markdown-source-view .cm-editor .cm-formatting-list,
+body.focused-writing-enabled.focused-writing--mute-syntax .markdown-source-view .cm-editor .cm-formatting-strong,
+body.focused-writing-enabled.focused-writing--mute-syntax .markdown-source-view .cm-editor .cm-formatting-em,
+body.focused-writing-enabled.focused-writing--mute-syntax .markdown-source-view .cm-editor .cm-formatting-link,
+body.focused-writing-enabled.focused-writing--mute-syntax .markdown-source-view .cm-editor .cm-formatting-quote,
+body.focused-writing-enabled.focused-writing--mute-syntax .markdown-source-view .cm-editor .cm-formatting-code {
+	opacity: 0.48;
+}
+
+@media (min-width: 768px) {
+	body.focused-writing-enabled.focused-writing--hanging-syntax .markdown-source-view .cm-editor .cm-sizer {
+		padding-left: max(var(--focused-writing-padding-x, 24px), 4.5ch);
+	}
+
+	body.focused-writing-enabled.focused-writing--hanging-syntax .markdown-source-view .cm-editor .cm-line.HyperMD-header-1 {
+		text-indent: -2ch;
+	}
+
+	body.focused-writing-enabled.focused-writing--hanging-syntax .markdown-source-view .cm-editor .cm-line.HyperMD-header-2 {
+		text-indent: -3ch;
+	}
+
+	body.focused-writing-enabled.focused-writing--hanging-syntax .markdown-source-view .cm-editor .cm-line.HyperMD-header-3 {
+		text-indent: -4ch;
+	}
+
+	body.focused-writing-enabled.focused-writing--hanging-syntax .markdown-source-view .cm-editor .cm-line.HyperMD-header-4 {
+		text-indent: -5ch;
+	}
+
+	body.focused-writing-enabled.focused-writing--hanging-syntax .markdown-source-view .cm-editor .cm-line.HyperMD-header-5 {
+		text-indent: -6ch;
+	}
+
+	body.focused-writing-enabled.focused-writing--hanging-syntax .markdown-source-view .cm-editor .cm-line.HyperMD-header-6 {
+		text-indent: -7ch;
+	}
+}
+
+/* =============================================================================
+   FOCUS HIGHLIGHTING (SENTENCE & PARAGRAPH, STRICTLY GATED)
+   ============================================================================= */
+
+body.focused-writing-enabled.focused-writing--focus-sentence .markdown-source-view .cm-editor .cm-line,
+body.focused-writing-enabled.focused-writing--focus-paragraph .markdown-source-view .cm-editor .cm-line {
+	opacity: var(--focused-writing-dimmed-opacity, 0.25);
+}
+
+/* Sentence mode */
+body.focused-writing-enabled.focused-writing--focus-sentence .markdown-source-view .cm-editor .cm-line.cm-active,
+body.focused-writing-enabled.focused-writing--focus-sentence .markdown-source-view .cm-editor .cm-line.focused-writing-active-line {
+	opacity: 1;
+}
+
+body.focused-writing-enabled.focused-writing--focus-sentence .markdown-source-view .cm-editor .cm-line.cm-active .focused-writing-inactive,
+body.focused-writing-enabled.focused-writing--focus-sentence .markdown-source-view .cm-editor .cm-line.focused-writing-active-line .focused-writing-inactive {
+	opacity: var(--focused-writing-dimmed-opacity, 0.25);
+}
+
+body.focused-writing-enabled.focused-writing--focus-sentence .markdown-source-view .cm-editor .cm-line.cm-active .focused-writing-active-sentence,
+body.focused-writing-enabled.focused-writing--focus-sentence .markdown-source-view .cm-editor .cm-line.focused-writing-active-line .focused-writing-active-sentence {
+	opacity: 1;
+}
+
+/* Paragraph mode */
+body.focused-writing-enabled.focused-writing--focus-paragraph .markdown-source-view .cm-editor .cm-line.focused-writing-active-paragraph,
+body.focused-writing-enabled.focused-writing--focus-paragraph .markdown-source-view .cm-editor .cm-line.cm-active {
+	opacity: 1;
+}
+
+/* Smooth opacity transitions */
+body.focused-writing-enabled.focused-writing--smooth-transition .markdown-source-view .cm-editor .cm-line,
+body.focused-writing-enabled.focused-writing--smooth-transition .markdown-source-view .cm-editor .focused-writing-inactive,
+body.focused-writing-enabled.focused-writing--smooth-transition .markdown-source-view .cm-editor .focused-writing-active-sentence {
+	transition: opacity 160ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body.focused-writing-enabled.focused-writing--smooth-transition .markdown-source-view .cm-editor .cm-line,
+	body.focused-writing-enabled.focused-writing--smooth-transition .markdown-source-view .cm-editor .focused-writing-inactive,
+	body.focused-writing-enabled.focused-writing--smooth-transition .markdown-source-view .cm-editor .focused-writing-active-sentence,
+	body:not(.is-mobile).focused-writing--reveal-header-on-hover .workspace-tab-header-container,
+	body:not(.is-mobile).focused-writing--reveal-header-on-hover .view-header,
+	.focused-writing-mobile-pill,
+	.focused-writing-word-counter {
+		transition: none !important;
+	}
+}
+
+/* =============================================================================
+   STYLE CHECK UNDERLINES
+   ============================================================================= */
+
+.markdown-source-view .cm-editor .focused-writing-style-filler {
+	text-decoration: underline wavy var(--color-blue, #3b82f6);
+	text-underline-offset: 3px;
+}
+
+.markdown-source-view .cm-editor .focused-writing-style-cliche {
+	text-decoration: underline wavy var(--color-purple, #a855f7);
+	text-underline-offset: 3px;
+}
+
+.markdown-source-view .cm-editor .focused-writing-style-redundancy {
+	text-decoration: underline wavy var(--color-orange, #f97316);
+	text-underline-offset: 3px;
+}
+
+.markdown-source-view .cm-editor .focused-writing-style-repeat {
+	text-decoration: underline wavy var(--color-red, #ef4444);
+	text-underline-offset: 3px;
+}
+
+/* =============================================================================
+   FLOATING MOBILE PILL & WORD COUNTER
+   ============================================================================= */
+
+.focused-writing-mobile-reveal-zone {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: max(32px, calc(env(safe-area-inset-top, 0px) + 28px));
+	z-index: var(--layer-popover, 30);
+	background: transparent;
+}
+
+.focused-writing-mobile-pill {
+	position: fixed;
+	top: calc(env(safe-area-inset-top, 0px) + 8px);
+	right: 12px;
+	z-index: calc(var(--layer-popover, 30) + 1);
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 4px;
+	border-radius: 999px;
+	background: var(--background-secondary, rgba(30, 30, 30, 0.85));
+	border: 1px solid var(--background-modifier-border);
+	box-shadow: var(--shadow-s, 0 2px 8px rgba(0, 0, 0, 0.15));
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	opacity: 0.92;
+	transition: opacity 220ms ease, transform 220ms ease;
+}
+
+body.focused-writing--typing .focused-writing-mobile-pill.focused-writing-mobile-pill--auto-fade {
+	opacity: 0;
+	pointer-events: none;
+	transform: translateY(-4px);
+}
+
+.focused-writing-pill-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	min-height: 32px;
+	min-width: 32px;
+	padding: 0 10px;
+	border: none;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller, 12px);
+	font-weight: 500;
+	cursor: pointer;
+	box-shadow: none;
+}
+
+.focused-writing-pill-btn:hover,
+.focused-writing-pill-btn:active {
+	background: var(--background-modifier-hover);
+	color: var(--text-normal);
+}
+
+.focused-writing-pill-exit {
+	padding: 0 8px;
+}
+
+.focused-writing-pill-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.focused-writing-pill-icon svg {
+	width: 14px;
+	height: 14px;
+}
+
+/* Word Counter */
+.focused-writing-word-counter {
+	position: fixed;
+	bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+	right: 18px;
+	z-index: var(--layer-status-bar, 15);
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	color: var(--text-faint);
+	font-size: var(--font-ui-smaller, 12px);
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.01em;
+	opacity: 0.78;
+	transition: opacity 240ms ease;
+	user-select: none;
+	cursor: pointer;
+}
+
+.focused-writing-word-counter--above-navbar {
+	bottom: calc(env(safe-area-inset-bottom, 0px) + 64px);
+}
+
+.focused-writing-word-counter--above-toolbar {
+	bottom: calc(env(safe-area-inset-bottom, 0px) + 56px);
+}
+
+.focused-writing-word-counter--above-navbar.focused-writing-word-counter--above-toolbar {
+	bottom: calc(env(safe-area-inset-bottom, 0px) + 104px);
+}
+
+.focused-writing-word-counter--hidden {
+	display: none;
+}
+
+body.focused-writing--typing .focused-writing-word-counter.focused-writing-word-counter--fade {
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* =============================================================================
+   SETTINGS TAB PROFILE SWITCHER
+   ============================================================================= */
+
+.focused-writing-profile-switcher {
+	margin: 12px 0 8px;
+	padding: 10px 12px;
+	border-radius: var(--radius-m, 8px);
+	background: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+}
+
+.focused-writing-profile-switcher-label {
+	font-size: var(--font-ui-small, 13px);
+	color: var(--text-muted);
+	margin-bottom: 8px;
+}
+
+.focused-writing-profile-tabs {
+	display: flex;
+	gap: 6px;
+}
+
+.focused-writing-profile-tab {
+	flex: 1;
+	padding: 6px 12px;
+	border-radius: var(--radius-s, 4px);
+	border: 1px solid var(--background-modifier-border);
+	background: var(--background-primary);
+	color: var(--text-muted);
+	font-size: var(--font-ui-small, 13px);
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.focused-writing-profile-tab.is-active {
+	background: var(--interactive-accent);
+	border-color: var(--interactive-accent);
+	color: var(--text-on-accent);
+}

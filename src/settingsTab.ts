@@ -353,7 +353,6 @@ export class FocusedWritingSettingTab extends PluginSettingTab {
         slider
           .setLimits(5, 100, 5)
           .setValue(Math.round(settings.focus.dimmedOpacity * 100))
-          .setDynamicTooltip()
           .onChange(async (value) => {
             settings.focus.dimmedOpacity = value / 100;
             await this.saveAndRefresh();
@@ -563,7 +562,6 @@ export class FocusedWritingSettingTab extends PluginSettingTab {
           slider
             .setLimits(100, 400, 25)
             .setValue(settings.wordCounter.wordsPerMinute)
-            .setDynamicTooltip()
             .onChange(async (value) => {
               settings.wordCounter.wordsPerMinute = value;
               await this.saveAndRefresh();
@@ -660,7 +658,7 @@ export class FocusedWritingSettingTab extends PluginSettingTab {
       .addButton((btn) =>
         btn
           .setButtonText("Reset everything")
-          .setWarning()
+          .setClass("mod-warning")
           .onClick(async () => {
             const preservedEnabled = manager
               ? manager.isEnabled
@@ -733,7 +731,6 @@ export class FocusedWritingSettingTab extends PluginSettingTab {
           slider
             .setLimits(12, 48, 1)
             .setValue(typography.fontSize)
-            .setDynamicTooltip()
             .onChange(async (value) => {
               typography.fontSize = value;
               await this.saveAndRefresh(true);
@@ -747,7 +744,6 @@ export class FocusedWritingSettingTab extends PluginSettingTab {
           slider
             .setLimits(1.1, 2.4, 0.05)
             .setValue(typography.lineHeight)
-            .setDynamicTooltip()
             .onChange(async (value) => {
               typography.lineHeight = Number(value.toFixed(2));
               await this.saveAndRefresh(true);
@@ -761,7 +757,6 @@ export class FocusedWritingSettingTab extends PluginSettingTab {
           slider
             .setLimits(0, 1.5, 0.05)
             .setValue(typography.paragraphSpacing)
-            .setDynamicTooltip()
             .onChange(async (value) => {
               typography.paragraphSpacing = Number(value.toFixed(2));
               await this.saveAndRefresh(true);
@@ -802,7 +797,6 @@ export class FocusedWritingSettingTab extends PluginSettingTab {
           slider
             .setLimits(40, 120, 2)
             .setValue(typography.maxChars)
-            .setDynamicTooltip()
             .onChange(async (value) => {
               typography.maxChars = value;
               await this.saveAndRefresh(true);
@@ -817,7 +811,6 @@ export class FocusedWritingSettingTab extends PluginSettingTab {
         slider
           .setLimits(0, 80, 4)
           .setValue(typography.horizontalPadding)
-          .setDynamicTooltip()
           .onChange(async (value) => {
             typography.horizontalPadding = value;
             await this.saveAndRefresh(true);
@@ -852,7 +845,6 @@ export class FocusedWritingSettingTab extends PluginSettingTab {
           slider
             .setLimits(0, 100, 5)
             .setValue(Math.round(typewriter.offset * 100))
-            .setDynamicTooltip()
             .onChange(async (value) => {
               typewriter.offset = value / 100;
               await this.saveAndRefresh(true);

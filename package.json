@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "node scripts/build-css.mjs && node esbuild.config.mjs",
     "build": "tsc --noEmit && node scripts/build-css.mjs && node esbuild.config.mjs production",
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -29,8 +30,11 @@
     "@fontsource/ia-writer-quattro": "^5.3.1",
     "@types/node": "^22.0.0",
     "esbuild": "^0.25.0",
+    "eslint": "^9.25.0",
+    "eslint-plugin-obsidianmd": "^0.6.0",
     "obsidian": "^1.8.7",
     "typescript": "~5.9.3",
+    "typescript-eslint": "^8.70.1",
     "vitest": "^3.2.4"
   }
 }

@@ -2,7 +2,6 @@ import {
   MarkdownView,
   Notice,
   Platform,
-  type App,
   type Plugin,
   type WorkspaceLeaf,
 } from "obsidian";
@@ -27,10 +26,6 @@ interface SavedLeafMode {
   mode: string | undefined;
   source: boolean | undefined;
 }
-
-type LocalStorageCapableApp = App & {
-  appId?: string;
-};
 
 const ALL_MANAGED_BODY_CLASSES: string[] = [
   CSS_CLASSES.enabled,
@@ -125,8 +120,8 @@ export class FocusManager implements FocusController {
   }
 
   initialize(): void {
-    this.documents.add(document);
-    this.attachDocumentListeners(document);
+    this.documents.add(activeDocument);
+    this.attachDocumentListeners(activeDocument);
 
     this.plugin.registerEvent(
       this.plugin.app.workspace.on("window-open", (_win, windowObj) => {
@@ -260,7 +255,9 @@ export class FocusManager implements FocusController {
   async syncSourceModePreference(): Promise<void> {
     if (!this.enabled) return;
     if (this.settings.editor.useSourceMode) {
-      const activeLeaf = this.plugin.app.workspace.activeLeaf;
+      const activeLeaf =
+        this.plugin.app.workspace.getActiveViewOfType(MarkdownView)?.leaf ??
+        null;
       if (activeLeaf) {
         await this.applySourceModeToLeaf(activeLeaf);
       }
@@ -282,8 +279,8 @@ export class FocusManager implements FocusController {
     }
     this.documents.clear();
 
-    if (Platform.isDesktop && document.fullscreenElement) {
-      void document.exitFullscreen?.();
+    if (Platform.isDesktop && activeDocument.fullscreenElement) {
+      void activeDocument.exitFullscreen?.();
     }
 
     void this.restoreAllLeafModes();
@@ -298,13 +295,15 @@ export class FocusManager implements FocusController {
     this.floatingControls.syncDocuments(this.documents);
 
     if (Platform.isDesktop && this.settings.desktop.ui.fullScreen) {
-      void document.body.requestFullscreen?.().catch(() => {
+      void activeDocument.body.requestFullscreen?.().catch(() => {
         // Ignore fullscreen permission rejections on platforms that disallow programmatic fullscreen
       });
     }
 
     if (this.settings.editor.useSourceMode) {
-      const activeLeaf = this.plugin.app.workspace.activeLeaf;
+      const activeLeaf =
+        this.plugin.app.workspace.getActiveViewOfType(MarkdownView)?.leaf ??
+        null;
       if (activeLeaf) {
         void this.applySourceModeToLeaf(activeLeaf);
       }
@@ -319,9 +318,9 @@ export class FocusManager implements FocusController {
       this.clearDocumentState(doc);
     }
 
-    if (Platform.isDesktop && document.fullscreenElement) {
+    if (Platform.isDesktop && activeDocument.fullscreenElement) {
       try {
-        await document.exitFullscreen?.();
+        await activeDocument.exitFullscreen?.();
       } catch {
         // Ignore fullscreen exit errors
       }
@@ -441,7 +440,7 @@ export class FocusManager implements FocusController {
       return;
     }
 
-    const state = (viewState.state ?? {}) as Record<string, unknown>;
+    const state = viewState.state ?? {};
     const prevMode = typeof state.mode === "string" ? state.mode : undefined;
     const prevSource =
       typeof state.source === "boolean" ? state.source : undefined;
@@ -488,7 +487,7 @@ export class FocusManager implements FocusController {
         continue;
       }
 
-      const currentState = (viewState.state ?? {}) as Record<string, unknown>;
+      const currentState = viewState.state ?? {};
       const nextState: Record<string, unknown> = { ...currentState };
 
       if (saved.mode !== undefined) {
@@ -520,20 +519,13 @@ export class FocusManager implements FocusController {
   }
 
   private loadDeviceEnabledState(): boolean | null {
-    const safeApp = this.plugin.app as LocalStorageCapableApp;
     try {
-      if (typeof safeApp.loadLocalStorage === "function") {
-        const val = safeApp.loadLocalStorage(DEVICE_ENABLED_STORAGE_KEY);
-        if (typeof val === "boolean") {
-          return val;
-        }
-        return null;
+      const val: unknown = this.plugin.app.loadLocalStorage(
+        DEVICE_ENABLED_STORAGE_KEY,
+      );
+      if (typeof val === "boolean") {
+        return val;
       }
-
-      const storageKey = `${safeApp.appId ?? "default"}-${DEVICE_ENABLED_STORAGE_KEY}`;
-      const raw = window.localStorage.getItem(storageKey);
-      if (raw === "true") return true;
-      if (raw === "false") return false;
     } catch {
       // Ignore storage read issues in restricted environments
     }
@@ -541,15 +533,8 @@ export class FocusManager implements FocusController {
   }
 
   private saveDeviceEnabledState(value: boolean): void {
-    const safeApp = this.plugin.app as LocalStorageCapableApp;
     try {
-      if (typeof safeApp.saveLocalStorage === "function") {
-        safeApp.saveLocalStorage(DEVICE_ENABLED_STORAGE_KEY, value);
-        return;
-      }
-
-      const storageKey = `${safeApp.appId ?? "default"}-${DEVICE_ENABLED_STORAGE_KEY}`;
-      window.localStorage.setItem(storageKey, String(value));
+      this.plugin.app.saveLocalStorage(DEVICE_ENABLED_STORAGE_KEY, value);
     } catch {
       // Ignore storage write issues
     }

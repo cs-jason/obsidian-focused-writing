@@ -106,7 +106,7 @@ export class FloatingControlsManager {
   }
 
   private syncDocument(doc: Document): void {
-    const isMainDocument = doc === document;
+    const isMainDocument = doc === activeDocument;
     const { mobile, wordCounter, focus } = this.controller.settings;
 
     const shouldShowMobilePill =

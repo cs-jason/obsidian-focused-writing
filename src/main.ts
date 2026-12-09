@@ -41,14 +41,14 @@ export default class FocusedWritingPlugin extends Plugin {
       },
     );
 
-    ribbonEl.addEventListener("contextmenu", (evt: MouseEvent) => {
+    this.registerDomEvent(ribbonEl, "contextmenu", (evt: MouseEvent) => {
       evt.preventDefault();
       this.openQuickMenu(evt);
     });
 
     this.addCommand({
       id: "toggle-focused-writing",
-      name: "Toggle focused writing",
+      name: "Toggle",
       callback: () => {
         void manager.toggle();
       },
@@ -131,7 +131,7 @@ export default class FocusedWritingPlugin extends Plugin {
   }
 
   async loadSettings(): Promise<void> {
-    const raw = await this.loadData();
+    const raw: unknown = await this.loadData();
     this.settings = migrateAndMergeSettings(raw);
   }
 

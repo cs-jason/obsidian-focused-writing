@@ -31,7 +31,7 @@
 
 Focused Writing ships without hardcoded hotkeys to avoid conflicts with your setup. You can assign a hotkey such as `Cmd/Ctrl + U` in **Settings → Hotkeys**:
 
-- **Toggle focused writing**
+- **Focused Writing: Toggle** (`toggle-focused-writing`)
 - **Cycle focus scope (sentence / paragraph / off)**
 - **Toggle typewriter scrolling**
 - **Toggle word counter**
@@ -39,7 +39,7 @@ Focused Writing ships without hardcoded hotkeys to avoid conflicts with your set
 - **Toggle source mode while focused**
 
 ### Mobile Tip
-Pin **Toggle focused writing** to Obsidian's **Mobile Toolbar** (Settings → Toolbar) or **Pull-down Quick Action** for instant one-tap focus mode on your phone.
+Pin **Focused Writing: Toggle** to Obsidian's **Mobile Toolbar** (Settings → Toolbar) or **Pull-down Quick Action** for instant one-tap focus mode on your phone.
 
 ## Installation
 
@@ -57,6 +57,7 @@ Pin **Toggle focused writing** to Obsidian's **Mobile Toolbar** (Settings → To
 
 ```bash
 npm install
+npm run lint        # Obsidian ESLint rules check
 npm run typecheck   # TypeScript strict check
 npm test            # Run Vitest unit suite
 npm run build       # Build styles.css (with bundled fonts) and minified main.js

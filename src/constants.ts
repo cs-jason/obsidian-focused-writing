@@ -72,13 +72,13 @@ export const CSS_VARS = {
 
 export const FONT_PRESET_STACKS: Record<Exclude<FontPreset, "custom">, string> = {
   "ia-mono":
-    "'iA Writer Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Roboto Mono', monospace",
+    "'iA Writer Mono', 'SFMono-Regular', Menlo, Consolas, 'Roboto Mono', monospace",
   "ia-duo":
-    "'iA Writer Duo', 'iA Writer Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace",
+    "'iA Writer Duo', 'iA Writer Mono', 'SFMono-Regular', Menlo, monospace",
   "ia-quattro":
     "'iA Writer Quattro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
   "system-mono":
-    "ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
+    "'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
   serif:
     "'Charter', 'Georgia', 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif",
   sans: "-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",

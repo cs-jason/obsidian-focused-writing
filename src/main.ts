@@ -47,7 +47,7 @@ export default class FocusedWritingPlugin extends Plugin {
     });
 
     this.addCommand({
-      id: "toggle-focused-writing",
+      id: "toggle",
       name: "Toggle",
       callback: () => {
         void manager.toggle();

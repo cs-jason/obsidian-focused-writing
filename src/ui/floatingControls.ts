@@ -136,42 +136,45 @@ export class FloatingControlsManager {
     // Mobile reveal strip + pill
     if (shouldShowMobilePill) {
       if (!mount.revealZoneEl) {
-        const revealZone = doc.createElement("div");
-        revealZone.className = "focused-writing-mobile-reveal-zone";
-        revealZone.setAttribute("aria-hidden", "true");
+        const revealZone = body.createDiv({
+          cls: "focused-writing-mobile-reveal-zone",
+          attr: { "aria-hidden": "true" },
+        });
         revealZone.addEventListener("click", () => {
           this.onRevealControls();
         });
-        body.appendChild(revealZone);
         mount.revealZoneEl = revealZone;
       }
 
       if (!mount.mobilePillEl) {
-        const pill = doc.createElement("div");
-        pill.className = "focused-writing-mobile-pill";
-        pill.setAttribute("role", "toolbar");
-        pill.setAttribute("aria-label", "Focused writing controls");
+        const pill = body.createDiv({
+          cls: "focused-writing-mobile-pill",
+          attr: {
+            role: "toolbar",
+            "aria-label": "Focused writing controls",
+          },
+        });
 
-        const scopeBtn = doc.createElement("button");
-        scopeBtn.type = "button";
-        scopeBtn.className = "focused-writing-pill-btn focused-writing-pill-scope";
+        const scopeBtn = pill.createEl("button", {
+          cls: "focused-writing-pill-btn focused-writing-pill-scope",
+          attr: { type: "button" },
+        });
         scopeBtn.addEventListener("click", () => {
           this.onRevealControls();
           void this.controller.cycleFocusScope();
         });
 
-        const exitBtn = doc.createElement("button");
-        exitBtn.type = "button";
-        exitBtn.className = "focused-writing-pill-btn focused-writing-pill-exit";
-        exitBtn.setAttribute("aria-label", "Exit focused writing");
+        const exitBtn = pill.createEl("button", {
+          cls: "focused-writing-pill-btn focused-writing-pill-exit",
+          attr: {
+            type: "button",
+            "aria-label": "Exit focused writing",
+          },
+        });
         setIcon(exitBtn, "x");
         exitBtn.addEventListener("click", () => {
           void this.controller.setEnabled(false);
         });
-
-        pill.appendChild(scopeBtn);
-        pill.appendChild(exitBtn);
-        body.appendChild(pill);
 
         mount.mobilePillEl = pill;
         mount.scopeBtnEl = scopeBtn;
@@ -183,7 +186,7 @@ export class FloatingControlsManager {
       );
 
       if (mount.scopeBtnEl) {
-        this.renderScopeButton(mount.scopeBtnEl, doc, focus.scope);
+        this.renderScopeButton(mount.scopeBtnEl, focus.scope);
       }
     } else {
       mount.revealZoneEl?.remove();
@@ -196,14 +199,16 @@ export class FloatingControlsManager {
     // Word counter pill
     if (shouldShowWordCounter) {
       if (!mount.wordCounterEl) {
-        const counter = doc.createElement("div");
-        counter.className = "focused-writing-word-counter";
-        counter.setAttribute("role", "status");
-        counter.setAttribute("aria-live", "off");
+        const counter = body.createDiv({
+          cls: "focused-writing-word-counter",
+          attr: {
+            role: "status",
+            "aria-live": "off",
+          },
+        });
         counter.addEventListener("click", () => {
           this.onRevealControls();
         });
-        body.appendChild(counter);
         mount.wordCounterEl = counter;
       }
 
@@ -225,21 +230,18 @@ export class FloatingControlsManager {
     }
   }
 
-  private renderScopeButton(
-    btn: HTMLButtonElement,
-    doc: Document,
-    scope: FocusScope,
-  ): void {
+  private renderScopeButton(btn: HTMLButtonElement, scope: FocusScope): void {
     btn.empty();
-    const iconSpan = doc.createElement("span");
-    iconSpan.className = "focused-writing-pill-icon";
+    const iconSpan = btn.createSpan({ cls: "focused-writing-pill-icon" });
     setIcon(iconSpan, SCOPE_ICONS[scope]);
-    const labelSpan = doc.createElement("span");
-    labelSpan.className = "focused-writing-pill-label";
-    labelSpan.textContent = SCOPE_LABELS[scope];
-    btn.appendChild(iconSpan);
-    btn.appendChild(labelSpan);
-    btn.setAttribute("aria-label", `Focus scope: ${SCOPE_LABELS[scope]} (tap to cycle)`);
+    btn.createSpan({
+      cls: "focused-writing-pill-label",
+      text: SCOPE_LABELS[scope],
+    });
+    btn.setAttribute(
+      "aria-label",
+      `Focus scope: ${SCOPE_LABELS[scope]} (tap to cycle)`,
+    );
   }
 
   private ensureSessionBaseline(view: MarkdownView): number {

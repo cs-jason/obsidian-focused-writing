@@ -1,6 +1,6 @@
 {
   "name": "obsidian-focused-writing",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "description": "Distraction-free writing mode for Obsidian on desktop and mobile, inspired by iA Writer.",
   "main": "main.js",

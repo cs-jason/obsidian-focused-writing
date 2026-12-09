@@ -31,7 +31,7 @@
 
 Focused Writing ships without hardcoded hotkeys to avoid conflicts with your setup. You can assign a hotkey such as `Cmd/Ctrl + U` in **Settings → Hotkeys**:
 
-- **Focused Writing: Toggle** (`toggle-focused-writing`)
+- **Focused Writing: Toggle** (`toggle`)
 - **Cycle focus scope (sentence / paragraph / off)**
 - **Toggle typewriter scrolling**
 - **Toggle word counter**
